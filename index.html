@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cierre de Caja</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .date-display {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .section {
+            padding: 20px;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #ecf0f1;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            border: 1px solid #bdc3c7;
+        }
+
+        td {
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            text-align: center;
+        }
+
+        .denomination {
+            font-weight: 600;
+            background: #f8f9fa;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #3498db;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #2ecc71;
+            box-shadow: 0 0 8px rgba(46, 204, 113, 0.3);
+        }
+
+        .total-row {
+            background: #3498db;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .recogida {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        .datafono-section {
+            background: #ecf0f1;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .datafono-section label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .venta-dia {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+
+        .bill-marker {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            background: #27ae60;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .section-title {
+                font-size: 16px;
+            }
+
+            input[type="number"] {
+                font-size: 14px;
+                padding: 6px;
+            }
+
+            th, td {
+                padding: 8px 4px;
+                font-size: 14px;
+            }
+
+            .total-row {
+                font-size: 16px;
+            }
+
+            .recogida {
+                font-size: 18px;
+            }
+        }
+        /* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    background: none;
+    color: #6b7280;
+    text-decoration: none;
+}
+
+.nav-item.active {
+    color: #2563eb;
+}
+
+.nav-item:hover {
+    background: #f3f4f6;
+    border-radius: 8px;
+}
+
+.nav-icon {
+    font-size: 24px;
+}
+
+.nav-label {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+body {
+    padding-bottom: 80px;
+}
+.dropdown {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.settings-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.settings-btn:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    min-width: 200px;
+    z-index: 1000;
+}
+
+.dropdown-content.show {
+    display: block;
+}
+
+.dropdown-item {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #2c3e50;
+    transition: background 0.2s;
+}
+
+.dropdown-item:first-child {
+    border-radius: 8px 8px 0 0;
+}
+
+.dropdown-item:last-child {
+    border-radius: 0 0 8px 8px;
+}
+
+.dropdown-item:hover {
+    background: #f3f4f6;
+}
+
+.dropdown-item span:first-child {
+    font-size: 18px;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+    <h1>CIERRE DE CAJA</h1>
+    <div class="date-display">Fecha: <span id="fecha"></span></div>
+    <div class="dropdown">
+        <button class="settings-btn" onclick="toggleDropdown()">⚙️</button>
+        <div id="dropdownMenu" class="dropdown-content">
+            <button class="dropdown-item" onclick="limpiarDatosCaja()">
+    <span>🗑️</span>
+    <span>Limpiar datos</span>
+</button>
+            <button class="dropdown-item" onclick="logout()">
+                <span>🚪</span>
+                <span>Cerrar sesión</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+        <!-- MONEDAS -->
+        <div class="section">
+            <div class="section-title">MONEDAS</div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Denominación</th>
+                            <th>Cantidad</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="monedas-body">
+                        <tr>
+                            <td class="denomination">2.00 €</td>
+                            <td><input type="number" min="0" placeholder="0" data-value="2.00" class="moneda-input"></td>
+                            <td class="moneda-total">0.00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="denomination">1.00 €</td>
+                            <td><input type="number" min="0" placeholder="0" data-value="1.00" class="moneda-input"></td>
+                            <td class="moneda-total">0.00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="denomination">0.50 €</td>
+                            <td><input type="number" min="0" placeholder="0" data-value="0.50" class="moneda-input"></td>
+                            <td class="moneda-total">0.00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="denomination">0.20 €</td>
+                            <td><input type="number" min="0" placeholder="0" data-value="0.20" class="moneda-input"></td>
+                            <td class="moneda-total">0.00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="denomination">0.10 €</td>
+                            <td><input type="number" min="0" placeholder="0" data-value="0.10" class="moneda-input"></td>
+                            <td class="moneda-total">0.00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="denomination">0.05 €</td>
+                            <td><input type="number" min="0" placeholder="0" data-value="0.05" class="moneda-input"></td>
+                            <td class="moneda-total">0.00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="denomination">0.02 €</td>
+                            <td><input type="number" min="0" placeholder="0" data-value="0.02" class="moneda-input"></td>
+                            <td class="moneda-total">0.00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="denomination">0.01 €</td>
+                            <td><input type="number" min="0" placeholder="0" data-value="0.01" class="moneda-input"></td>
+                            <td class="moneda-total">0.00 €</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="2">TOTAL MONEDAS</td>
+                            <td id="total-monedas">0.00 €</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SOBRANTE Y COMPLETAR FONDO -->
+        <div class="section">
+            <div class="section-title">AJUSTE DE MONEDAS</div>
+            <div class="table-container">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td class="denomination">Total Monedas Real</td>
+                            <td id="monedas-real">0.00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="denomination">Total Redondeado (múltiplos de 5)</td>
+                            <td id="monedas-redondeado">0.00 €</td>
+                        </tr>
+                        <tr style="background: #e74c3c; color: white; font-weight: bold;">
+                            <td>SOBRANTE</td>
+                            <td id="sobrante">0.00 €</td>
+                        </tr>
+                        <tr style="background: #9b59b6; color: white; font-weight: bold;">
+                            <td>COMPLETAR FONDO (400€ - Redondeado)</td>
+                            <td id="completar-fondo">400.00 €</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- BILLETES -->
+        <div class="section">
+            <div class="section-title">BILLETES</div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Denominación</th>
+                            <th>Cantidad</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="billetes-body">
+                        <tr>
+                            <td class="denomination"><span class="bill-marker"></span>50 €</td>
+                            <td><input type="number" min="0" placeholder="0" data-value="50" class="billete-input"></td>
+                            <td class="billete-total">0.00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="denomination"><span class="bill-marker"></span>20 €</td>
+                            <td><input type="number" min="0" placeholder="0" data-value="20" class="billete-input"></td>
+                            <td class="billete-total">0.00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="denomination"><span class="bill-marker"></span>10 €</td>
+                            <td><input type="number" min="0" placeholder="0" data-value="10" class="billete-input"></td>
+                            <td class="billete-total">0.00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="denomination"><span class="bill-marker"></span>5 €</td>
+                            <td><input type="number" min="0" placeholder="0" data-value="5" class="billete-input"></td>
+                            <td class="billete-total">0.00 €</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="2">TOTAL BILLETES</td>
+                            <td id="total-billetes">0.00 €</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- RECOGIDA -->
+        <div class="summary">RECOGIDA</div>
+        <div class="recogida" id="recogida">0.00 €</div>
+
+        <!-- DATÁFONO -->
+        <div class="section">
+            <div class="section-title">CIERRE DATÁFONO</div>
+            <div class="datafono-section">
+                <label for="importe-datafono">Importe Datáfono</label>
+                <input type="number" id="importe-datafono" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+
+        <!-- PAGO DE FACTURAS -->
+        <div class="section">
+            <div class="section-title">PAGO DE FACTURAS</div>
+            <div class="datafono-section">
+                <label for="importe-factura">Importe Factura Pagada</label>
+                <input type="number" id="importe-factura" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+
+        <!-- VENTA DÍA -->
+        <div class="section">
+            <div class="venta-dia">VENTA DÍA</div>
+            <div class="datafono-section">
+               <label for="cierre-aplicacion">CIERRE APLICACIÓN (Recogida + Datáfono + Factura)</label><input type="number" id="cierre-aplicacion" min="0" step="0.01" value="0" placeholder="0.00" readonly style="background-color: #d5f4e6; font-weight: bold; font-size: 18px;">
+                
+                <label for="cierre-ventas" style="margin-top: 15px;">CIERRE VENTAS (Recogida + Datáfono)</label>
+                <input type="number" id="cierre-ventas" min="0" step="0.01" value="0" placeholder="0.00" readonly style="background-color: #ffe8cc; font-weight: bold; font-size: 18px;">
+                
+            </div>
+        </div>
+    </div>
+<!-- Bottom Navigation -->
+     <div class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <div class="nav-icon">💰</div>
+            <div class="nav-label">Cierre Caja</div>
+        </a>
+    
+    </div>
+
+    
+   <script>
+// Verificar y limpiar datos si es después de las 22:30
+function verificarYLimpiarDatos() {
+    const ahora = new Date();
+    const ultimaLimpieza = localStorage.getItem('ultimaLimpiezaCaja');
+    const hoy = ahora.toDateString();
+    
+    // Obtener hora actual en formato 24h
+    const horaActual = ahora.getHours();
+    const minutoActual = ahora.getMinutes();
+    const horaEnMinutos = horaActual * 60 + minutoActual;
+    const horaLimpieza = 22 * 60 + 30; // 22:30 en minutos
+    
+    // Si ya pasó la hora de limpieza y no se ha limpiado hoy
+    if (horaEnMinutos >= horaLimpieza && ultimaLimpieza !== hoy) {
+        localStorage.removeItem('cierreCajaData');
+        localStorage.setItem('ultimaLimpiezaCaja', hoy);
+        console.log('Datos limpiados automáticamente después de las 22:30');
+    }
+}
+
+// Guardar datos en localStorage
+function guardarDatos() {
+    const datos = {
+        monedas: {},
+        billetes: {},
+        datafono: document.getElementById('importe-datafono').value,
+        factura: document.getElementById('importe-factura').value,
+        fecha: new Date().toISOString()
+    };
+    
+    // Guardar monedas
+    monedasInputs.forEach((input, index) => {
+        datos.monedas[input.dataset.value] = input.value;
+    });
+    
+    // Guardar billetes
+    billetesInputs.forEach((input, index) => {
+        datos.billetes[input.dataset.value] = input.value;
+    });
+    
+    localStorage.setItem('cierreCajaData', JSON.stringify(datos));
+}
+
+// Cargar datos desde localStorage
+function cargarDatos() {
+    const datosGuardados = localStorage.getItem('cierreCajaData');
+    
+    if (datosGuardados) {
+        const datos = JSON.parse(datosGuardados);
+        
+        // Cargar monedas
+        monedasInputs.forEach((input) => {
+            const valor = input.dataset.value;
+            if (datos.monedas[valor]) {
+                input.value = datos.monedas[valor];
+            }
+        });
+        
+        // Cargar billetes
+        billetesInputs.forEach((input) => {
+            const valor = input.dataset.value;
+            if (datos.billetes[valor]) {
+                input.value = datos.billetes[valor];
+            }
+        });
+        
+        // Cargar datáfono y factura
+        if (datos.datafono) {
+            document.getElementById('importe-datafono').value = datos.datafono;
+        }
+        if (datos.factura) {
+            document.getElementById('importe-factura').value = datos.factura;
+        }
+        
+        // Recalcular todos los totales
+        calcularMonedas();
+        calcularBilletes();
+    }
+}
+
+// Mostrar fecha actual
+const fechaElement = document.getElementById('fecha');
+const hoy = new Date();
+const opciones = { year: 'numeric', month: 'long', day: 'numeric' };
+fechaElement.textContent = hoy.toLocaleDateString('es-ES', opciones);
+
+// Función para formatear números a euros
+function formatEuros(numero) {
+    return numero.toFixed(2) + ' €';
+}
+
+// Calcular monedas
+const monedasInputs = document.querySelectorAll('.moneda-input');
+const monedasTotales = document.querySelectorAll('.moneda-total');
+const totalMonedasElement = document.getElementById('total-monedas');
+
+function calcularMonedas() {
+    let totalMonedas = 0;
+    
+    monedasInputs.forEach((input, index) => {
+        const cantidad = parseFloat(input.value) || 0;
+        const valor = parseFloat(input.dataset.value);
+        const total = cantidad * valor;
+        
+        monedasTotales[index].textContent = formatEuros(total);
+        totalMonedas += total;
+    });
+    
+    // Total real de monedas
+    totalMonedasElement.textContent = formatEuros(totalMonedas);
+    document.getElementById('monedas-real').textContent = formatEuros(totalMonedas);
+    
+    // Redondear a múltiplos de 5 (hacia abajo)
+    const totalRedondeado = Math.floor(totalMonedas / 5) * 5;
+    document.getElementById('monedas-redondeado').textContent = formatEuros(totalRedondeado);
+    
+    // Calcular sobrante
+    const sobrante = totalMonedas - totalRedondeado;
+    document.getElementById('sobrante').textContent = formatEuros(sobrante);
+    
+    // Calcular completar fondo (400 - redondeado)
+    const completarFondo = 400 - totalRedondeado;
+    document.getElementById('completar-fondo').textContent = formatEuros(completarFondo);
+    
+    calcularRecogida();
+    guardarDatos();
+}
+
+// Calcular billetes
+const billetesInputs = document.querySelectorAll('.billete-input');
+const billetesTotales = document.querySelectorAll('.billete-total');
+const totalBilletesElement = document.getElementById('total-billetes');
+
+function calcularBilletes() {
+    let totalBilletes = 0;
+    
+    billetesInputs.forEach((input, index) => {
+        const cantidad = parseFloat(input.value) || 0;
+        const valor = parseFloat(input.dataset.value);
+        const total = cantidad * valor;
+        
+        billetesTotales[index].textContent = formatEuros(total);
+        totalBilletes += total;
+    });
+    
+    totalBilletesElement.textContent = formatEuros(totalBilletes);
+    calcularRecogida();
+    guardarDatos();
+}
+
+// Calcular recogida total (billetes + sobrante)
+function calcularRecogida() {
+    const totalBilletes = parseFloat(totalBilletesElement.textContent) || 0;
+    const sobrante = parseFloat(document.getElementById('sobrante').textContent) || 0;
+    const totalRecogida = totalBilletes + sobrante;
+    
+    document.getElementById('recogida').textContent = formatEuros(totalRecogida);
+    calcularVentaDia();
+}
+
+// Calcular venta del día (recogida + datáfono + factura)
+function calcularVentaDia() {
+    const recogida = parseFloat(document.getElementById('recogida').textContent) || 0;
+    const datafono = parseFloat(document.getElementById('importe-datafono').value) || 0;
+    const factura = parseFloat(document.getElementById('importe-factura').value) || 0;
+    
+    // Cierre en aplicación (lo que realmente tienes)
+    const cierreAplicacion = recogida + datafono + factura;
+    document.getElementById('cierre-aplicacion').value = cierreAplicacion.toFixed(2);
+    
+    // Cierre de ventas (lo que aparece en el sistema)
+    const cierreVentas = recogida + datafono;
+    document.getElementById('cierre-ventas').value = cierreVentas.toFixed(2);
+}
+
+// Event listeners
+monedasInputs.forEach(input => {
+    input.addEventListener('input', calcularMonedas);
+});
+
+billetesInputs.forEach(input => {
+    input.addEventListener('input', calcularBilletes);
+});
+
+// Event listener para el datáfono
+document.getElementById('importe-datafono').addEventListener('input', () => {
+    calcularVentaDia();
+    guardarDatos();
+});
+
+// Event listener para facturas
+document.getElementById('importe-factura').addEventListener('input', () => {
+    calcularVentaDia();
+    guardarDatos();
+});
+
+// Al cargar la página
+window.addEventListener('DOMContentLoaded', () => {
+    verificarYLimpiarDatos();
+    cargarDatos();
+    calcularMonedas();
+    calcularBilletes();
+});
+
+// Toggle dropdown menu
+function toggleDropdown() {
+    document.getElementById('dropdownMenu').classList.toggle('show');
+}
+
+// Cerrar dropdown si se hace clic fuera
+window.onclick = function(event) {
+    if (!event.target.matches('.settings-btn')) {
+        const dropdowns = document.getElementsByClassName('dropdown-content');
+        for (let i = 0; i < dropdowns.length; i++) {
+            const openDropdown = dropdowns[i];
+            if (openDropdown.classList.contains('show')) {
+                openDropdown.classList.remove('show');
+            }
+        }
+    }
+}
+
+// Función de logout
+function logout() {
+    localStorage.removeItem('authenticated');
+    window.location.href = 'login.html';
+}
+// Función para limpiar datos manualmente
+function limpiarDatosCaja() {
+    if (confirm('¿Estás seguro de que quieres borrar todos los datos del cierre de caja?')) {
+        localStorage.removeItem('cierreCajaData');
+        localStorage.setItem('ultimaLimpiezaCaja', new Date().toDateString());
+        
+        // Limpiar todos los inputs
+        monedasInputs.forEach(input => input.value = '');
+        billetesInputs.forEach(input => input.value = '');
+        document.getElementById('importe-datafono').value = '';
+        document.getElementById('importe-factura').value = '';
+        
+        // Recalcular
+        calcularMonedas();
+        calcularBilletes();
+        
+        alert('Datos limpiados correctamente');
+    }
+}
+</script>
+</body>
+</html>
