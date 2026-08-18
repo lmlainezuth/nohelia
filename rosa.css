@@ -1,0 +1,136 @@
+/* ============================================
+   TEMA ROSA — Cierre de Caja (versión sobria)
+   Se carga DESPUÉS del <style> original y lo sobreescribe.
+   <link rel="stylesheet" href="rosa.css">
+   ============================================ */
+
+:root {
+    --rosa-fondo-1: #fbeef2;
+    --rosa-fondo-2: #f2d8e1;
+    --rosa-vino:    #9e4260;
+    --rosa-fuerte:  #c2607f;
+    --rosa-medio:   #d98aa3;
+    --rosa-suave:   #faeef2;
+    --rosa-papel:   #fdf7f9;
+    --borde-rosa:   #ecd3dc;
+    --texto-vino:   #8d3f58;
+}
+
+body {
+    background: linear-gradient(160deg, var(--rosa-fondo-1) 0%, var(--rosa-fondo-2) 100%);
+    background-attachment: fixed;
+}
+
+.container {
+    border: 1px solid #f0dbe3;
+    box-shadow: 0 10px 32px rgba(158, 66, 96, 0.18);
+}
+
+/* ---------- Cabecera ---------- */
+.header {
+    background: linear-gradient(135deg, var(--rosa-fuerte), var(--rosa-vino));
+}
+
+.header::after {
+    content: "Para ti ♥";
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    font-style: italic;
+    letter-spacing: .5px;
+    opacity: .85;
+}
+
+/* ---------- Títulos de sección ---------- */
+.section-title,
+.summary,
+.venta-dia {
+    background: linear-gradient(135deg, var(--rosa-medio), var(--rosa-fuerte));
+    border-radius: 8px;
+}
+
+/* ---------- Tablas ---------- */
+th {
+    background: var(--rosa-suave);
+    color: var(--texto-vino);
+    border-color: var(--borde-rosa);
+}
+
+td { border-color: var(--borde-rosa); }
+
+.denomination {
+    background: var(--rosa-papel);
+    color: var(--texto-vino);
+}
+
+.total-row {
+    background: linear-gradient(135deg, var(--rosa-fuerte), var(--rosa-vino));
+}
+
+/* ---------- Campos ---------- */
+input[type="number"] {
+    border: 2px solid #e8c2ce;
+    background: #fffcfd;
+    color: var(--texto-vino);
+}
+
+input[type="number"]:focus {
+    border-color: var(--rosa-fuerte);
+    box-shadow: 0 0 8px rgba(194, 96, 127, .3);
+}
+
+/* ---------- Filas con estilo en línea (sobrante / completar fondo) ---------- */
+tr[style*="e74c3c"] { background: #c2607f !important; }
+tr[style*="9b59b6"] { background: #a06a8a !important; }
+
+/* ---------- Recogida ---------- */
+.recogida {
+    background: linear-gradient(135deg, #e0899f, var(--rosa-fuerte));
+    border-radius: 0 0 10px 10px;
+    letter-spacing: 1px;
+}
+
+/* ---------- Bloques de datáfono / facturas / venta ---------- */
+.datafono-section {
+    background: var(--rosa-papel);
+    border: 1px solid #f0dbe3;
+    border-radius: 10px;
+}
+
+.datafono-section label { color: var(--texto-vino); }
+
+#cierre-aplicacion {
+    background-color: #f7e3ea !important;
+    color: var(--rosa-vino);
+    border-color: #e2b6c6;
+}
+
+#cierre-ventas {
+    background-color: #fcf1f5 !important;
+    color: var(--rosa-vino);
+    border-color: #ecd3dc;
+}
+
+/* ---------- Punto de los billetes ---------- */
+.bill-marker {
+    background: var(--rosa-medio);
+    width: 10px;
+    height: 10px;
+}
+
+/* ---------- Menú y navegación ---------- */
+.settings-btn:hover { background: rgba(255, 255, 255, .3); }
+
+.dropdown-content { box-shadow: 0 4px 14px rgba(158, 66, 96, .25); }
+.dropdown-item { color: var(--texto-vino); }
+.dropdown-item:hover { background: var(--rosa-suave); }
+
+.bottom-nav {
+    background: #fdf6f8;
+    border-top: 1px solid #f0dbe3;
+    box-shadow: 0 -2px 10px rgba(158, 66, 96, .12);
+}
+
+.nav-item { color: #b28a99; }
+.nav-item.active { color: var(--rosa-fuerte); }
+.nav-item:hover { background: var(--rosa-suave); }
